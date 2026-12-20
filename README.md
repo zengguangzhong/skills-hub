@@ -1,16 +1,32 @@
-# React + Vite
+# Skills Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AI 专家角色广场：挑选一张专家卡片，一键开启深度对话。
 
-Currently, two official plugins are available:
+在线体验：https://skills-hub-alpha.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 功能
 
-## React Compiler
+- 专家广场：按分类筛选 / 搜索，查看角色卡片与系统提示词，一键复制或下载
+- 专家对话：流式输出（SSE），支持推理过程展示、对话记录保存
+- API 设置：自定义 Base URL、API Key、模型名称（Key 仅保存在浏览器 localStorage）
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 本地开发
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`npm run dev` 时 `/api` 请求由 `vite.config.js` 的 proxy 转发到火山方舟（`https://ark.cn-beijing.volces.com`）。
+
+## 构建与部署
+
+```bash
+npm run build     # 产物输出到 dist/
+```
+
+部署在 Vercel，`api/chat/completions.js` 是生产环境的 `/api/chat/completions` 代理函数。
+
+## 技术栈
+
+React 19 + Vite 8 + React Router 7 + Tailwind CSS 4
