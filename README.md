@@ -29,4 +29,8 @@ npm run build     # 产物输出到 dist/
 
 ## 技术栈
 
-React 19 + Vite 8 + React Router 7 + Tailwind CSS 4
+React 19 + Vite 8 + React Router 7 + lucide-react
+
+## 环境变量
+
+线上 `/api/chat/completions` 使用请求里带的 `api_key`（页面设置中填写），无需在 Vercel 配环境变量。模型名同样来自页面设置，默认 `deepseek-v4-1-flash-economy-261017`。
